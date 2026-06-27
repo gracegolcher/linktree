@@ -1,0 +1,159 @@
+---
+// ════════════════════════════════════════════════════════════════
+//  EDIT YOUR DETAILS HERE
+// ════════════════════════════════════════════════════════════════
+
+const name = "Grace Golcher";
+const bio = "Product designer";
+
+// Swap this for your own photo. Drop an image in the `public/` folder
+// (e.g. public/profile.jpg) and set this to "/profile.jpg".
+const photo = "/profile.jpg";
+
+// Add, remove, or reorder links freely. `icon` must match one of the
+// keys in the ICONS object further down in this file.
+const links = [
+  { label: "LinkedIn",    url: "https://sv.linkedin.com/in/grace-golcher-049897178", icon: "linkedin" },
+  { label: "Phone",       url: "tel:79853782",                          icon: "phone"   },
+];
+
+// ════════════════════════════════════════════════════════════════
+//  No need to edit below this line.
+// ════════════════════════════════════════════════════════════════
+
+// Minimalist line icons (stroked, not filled).
+const ICONS = {
+  linkedin: `<rect x="2.5" y="2.5" width="19" height="19" rx="3.5"/><line x1="7" y1="10.5" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7.01"/><path d="M11.5 17v-3.5a2.5 2.5 0 0 1 5 0V17"/><line x1="11.5" y1="10.5" x2="11.5" y2="17"/>`,
+  twitter:  `<line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/>`,
+  blog:     `<path d="M5 4.5h8L18 9v10.5H5z"/><path d="M13 4.5V9h5"/><line x1="8" y1="13" x2="15" y2="13"/><line x1="8" y1="16.5" x2="13" y2="16.5"/>`,
+  phone:    `<path d="M6.5 4.5h3l1.5 4-2 1.5a10.5 10.5 0 0 0 5 5l1.5-2 4 1.5v3a1.8 1.8 0 0 1-1.9 1.8A15.5 15.5 0 0 1 4.7 6.4 1.8 1.8 0 0 1 6.5 4.5z"/>`,
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+    <meta name="description" content={bio} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="card">
+      <img class="avatar" src={photo} alt={`Photo of ${name}`} width="120" height="120" />
+      <h1>{name}</h1>
+      <p class="bio">{bio}</p>
+
+      <nav class="links">
+        {links.map((link) => {
+          const isTel = link.url.startsWith("tel:");
+          return (
+            <a class="link" href={link.url} target={isTel ? undefined : "_blank"} rel={isTel ? undefined : "noopener noreferrer"}>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[link.icon]} />
+              <span>{link.label}</span>
+            </a>
+          );
+        })}
+      </nav>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --text: #1a1a2e;
+    --muted: #5a5a72;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --link-bg: #ffffff;
+    --shadow: 0 10px 30px rgba(40, 30, 90, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 50%, #a1c4fd 100%);
+    background-attachment: fixed;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 24px;
+    padding: 40px 28px;
+    box-shadow: var(--shadow);
+  }
+
+  .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 18px rgba(40, 30, 90, 0.18);
+  }
+
+  h1 {
+    margin-top: 18px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .bio {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .links {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    border-radius: 14px;
+    background: var(--link-bg);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(40, 30, 90, 0.08);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  }
+
+  .link:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 24px rgba(40, 30, 90, 0.18);
+    background: #fafaff;
+  }
+
+  .link:active {
+    transform: translateY(-1px) scale(1.0);
+  }
+
+  .icon {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    flex-shrink: 0;
+  }
+</style>
